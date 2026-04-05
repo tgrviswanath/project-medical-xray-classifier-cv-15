@@ -19,8 +19,11 @@ XRAY_CONDITIONS = ["Normal", "Pneumonia", "Pleural Effusion", "Cardiomegaly", "A
 def _get_model():
     global _model
     if _model is None:
-        _model = resnet18(weights=ResNet18_Weights.DEFAULT)
-        _model.eval()
+        try:
+            _model = resnet18(weights=ResNet18_Weights.DEFAULT)
+            _model.eval()
+        except Exception as e:
+            raise FileNotFoundError(f"X-ray classifier model unavailable: {e}")
     return _model
 
 _transform = T.Compose([
